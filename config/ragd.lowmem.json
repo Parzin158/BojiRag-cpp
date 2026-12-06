@@ -1,0 +1,18 @@
+{
+  "artifactRoot": "/home/ragdev/bojirag/out",
+  "endpoint": "uds:///tmp/bojirag.sock",
+  "workers": 2,
+  "maxConnections": 4,
+  "queueCapacity": 16,
+  "queueBytesMb": 32,
+  "maxFrameMb": 8,
+  "requestTimeoutMs": 4500,
+  "minVectorScore": 0.0,
+  "minBm25Score": 0.0,
+  "verifyChecksums": false,
+  "intraOpThreads": 1,
+  "interOpThreads": 1,
+  "embedBatchSize": 8,
+  "sqlitePoolSize": 2,
+  "sqliteMmapMb": 32
+}

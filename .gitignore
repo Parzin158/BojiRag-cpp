@@ -1,0 +1,60 @@
+# Build output / local artifacts
+/out/
+/build/
+/cmake-build-*/
+CMakeUserPresets.json
+
+# Binaries produced by CMake / Visual Studio
+/boji
+/boji.exe
+/boji_ragd
+/boji_ragd.exe
+/boji_tests
+/boji_tests.exe
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.exe
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+
+# Model weights (large, not part of the source repo)
+/models/
+
+# Design/test docs are maintained outside this repository
+/docs/
+
+# Optional prebuilt third-party packages (put them here locally; do not commit)
+/third_party/pdfium/
+/third_party/onnxruntime/
+/third_party/sentencepiece/
+/third_party/faiss/
+
+# Python caches / virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data and logs
+/var/
+*.log
+*.sock
+
+# Local runtime config (keep examples tracked)
+/config/ragd.json

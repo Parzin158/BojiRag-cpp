@@ -1,0 +1,67 @@
+// BojiRag 服务协议（gRPC）。同机 UDS，跨机 TCP+TLS，协议不变。
+//
+// 生成 C++ 代码（示例）：
+//   protoc --cpp_out=. --grpc_out=. \
+//     --plugin=protoc-gen-grpc=$(which grpc_cpp_plugin) proto/rag.proto
+syntax = "proto3";
+
+package bojirag.v1;
+
+option cc_enable_arenas = true;
+
+service RagService {
+  // 在线检索：返回 top-k 片段与元数据（原始文本，由调用方组装 context）。
+  rpc Search(SearchRequest) returns (SearchResponse);
+
+  // 离线建库：批量文本 -> 向量。与在线共用同一模型/tokenizer，
+  // 保证 query 与 doc 向量处于同一空间。
+  rpc EmbedBatch(EmbedBatchRequest) returns (EmbedBatchResponse);
+
+  // 健康检查 / 版本信息（含 kb_version）。
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message SearchRequest {
+  string query = 1;
+  int32 top_k = 2;           // 默认 5
+  int32 candidates = 3;      // 粗排候选，默认 20
+  bool rerank = 4;           // 预留，默认 false（暂不启用）
+  optional int64 filter_book = 5;  // 仅在该书内检索（可选）
+}
+
+message Hit {
+  int64 chunk_id = 1;
+  string book = 2;           // 书名 / 来源
+  int32 page = 3;            // PDF 物理页码（先不做印刷页码映射）
+  string text = 4;           // 片段原文
+  float score = 5;           // 余弦相似度
+  string section = 6;        // 章节路径（可选）
+  // 区块标记（建库时识别）
+  bool is_exercise = 7;      // 习题
+  bool is_answer = 8;        // 答案
+  bool is_example = 9;       // 例题
+}
+
+message SearchResponse {
+  repeated Hit hits = 1;
+}
+
+message EmbedBatchRequest {
+  repeated string texts = 1;  // 调用方自行分批（建议 <= 256）
+}
+
+message EmbedBatchResponse {
+  int32 dim = 1;
+  // texts.size() * dim 个 float，行主序，已 L2 归一化。
+  repeated float values = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool ok = 1;
+  string version = 2;        // 服务版本
+  string kb_version = 3;     // 知识库版本（四维 sha256）
+  uint64 num_chunks = 4;
+  string embedder = 5;       // 如 "bge-m3-int8"
+}

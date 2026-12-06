@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (core only: hash embedder + flat index + FTS5)
+        run: >
+          cmake -S . -B out/build/ci -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DBOJI_BUILD_TESTS=ON
+          -DBOJI_WITH_ONNX=OFF
+          -DBOJI_WITH_FAISS=OFF
+          -DBOJI_WITH_PDFIUM=OFF
+
+      - name: Build
+        run: cmake --build out/build/ci -j 4
+
+      - name: Test
+        run: ctest --test-dir out/build/ci --output-on-failure

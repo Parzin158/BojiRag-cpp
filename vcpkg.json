@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "bojirag-cpp",
+  "version-string": "0.1.0",
+  "description": "BojiRag-cpp: read-only local RAG retrieval engine and service for text documents (C++20).",
+  "dependencies": [
+    "faiss",
+    "onnxruntime",
+    "sentencepiece"
+  ]
+}

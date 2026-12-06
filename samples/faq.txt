@@ -1,0 +1,7 @@
+﻿BojiRag FAQ
+
+Q: Which PDF library is used?
+A: PDFium is used for PDF text extraction because it is licensed under BSD-3-Clause.
+
+Q: How is memory usage kept low?
+A: The artifact is memory-mapped, so the operating system page cache is shared across threads and processes.
