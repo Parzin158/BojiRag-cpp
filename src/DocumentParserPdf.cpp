@@ -162,15 +162,17 @@ public:
             const int n = FPDFText_CountChars(tp.get());
             if (n <= 0) continue;
 
-            std::vector<unsigned short> buf(static_cast<std::size_t>(n));
+            // PDFium 要求 buffer 能放下 count 个 UCS-2 值 + 终止 NUL；
+            // 返回值包含终止符，因此实际字符数是 written - 1。
+            std::vector<unsigned short> buf(static_cast<std::size_t>(n) + 1, 0);
             const int written = FPDFText_GetText(tp.get(), 0, n, buf.data());
-            if (written <= 0) continue;
+            if (written <= 1) continue;
 
             // PDFium 返回 UTF-16（含换行/制表等）；先转 UTF-8，再逐页归一化。
             // 逐页归一化而不是最后整体归一化，是为了让 PageSpan 的字节偏移
             // 与最终 Document::text 完全一致（归一化会改变长度）。
-            std::string page_text =
-                Trim(Utf16ToUtf8(buf.data(), static_cast<std::size_t>(written)));
+            std::string page_text = Trim(Utf16ToUtf8(
+                buf.data(), static_cast<std::size_t>(written - 1)));
             if (page_text.empty()) continue;
             // 逐页归一化，保证 PageSpan 的字节偏移与最终 text 一致；
             // 同时避免把「第 N 页」这类标记写进正文影响 embedding / BM25。
