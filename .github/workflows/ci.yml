@@ -11,7 +11,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure (core only: hash embedder + flat index + FTS5)
+      - name: "Configure (core only: hash embedder + flat index + FTS5)"
         run: >
           cmake -S . -B out/build/ci -G Ninja
           -DCMAKE_BUILD_TYPE=Release
